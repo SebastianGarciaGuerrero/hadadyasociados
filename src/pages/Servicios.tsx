@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { servicios } from "../data";
 import { img } from "../img";
 
@@ -112,6 +112,25 @@ export default function Servicios() {
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* Convenio para clientes (estaba en el sitio antiguo de WordPress) */}
+          <div className="mt-14 border-t border-[#ebeaea] pt-12 text-center">
+            <h2 className="font-serif text-2xl text-brand md:text-[26px]">
+              Conoce y descarga nuestro convenio para clientes
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink">
+              Revisa las condiciones de nuestro contrato de prestación de servicios de cobranza extrajudicial y
+              judicial.
+            </p>
+            <a
+              href="/docs/convenio-hadad-asociados.doc"
+              download="Convenio Hadad & Asociados.doc"
+              className="mt-6 inline-flex items-center gap-2 rounded-sm bg-brand px-6 py-3 text-sm font-medium uppercase tracking-wider text-white shadow transition-colors hover:bg-[#5f0d0d]"
+            >
+              <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              Descargar convenio (Word)
+            </a>
           </div>
         </div>
       </section>

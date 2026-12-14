@@ -35,6 +35,9 @@ ErrorDocument 404 /404.html
   RewriteCond %1 !^404$
   RewriteRule ^ https://www.hadadyasociados.cl/%1/ [R=301,L]
 
+  # 4) Link antiguo del WordPress al convenio para clientes → archivo nuevo
+  RewriteRule ^wp-content/uploads/2017/06/convenio-tipo-HADAD-FINAL\.doc$ https://www.hadadyasociados.cl/docs/convenio-hadad-asociados.doc [R=301,L,NC]
+
   # Lo que no existe cae en el 404 de arriba (ErrorDocument).
 </IfModule>
 
