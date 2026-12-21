@@ -1,0 +1,4 @@
+# Nada de esta carpeta debe aparecer en buscadores
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive, noimageindex"
+</IfModule>

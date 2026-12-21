@@ -1,4 +1,4 @@
-import type { SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { img } from "../img";
 
 type Persona = { nombre: string; cargo: string; foto: string };
@@ -30,9 +30,30 @@ const socios: Persona[] = [
   { ...equipo[0], cargo: "Socio Fundador" },
   { ...equipo[1], cargo: "Socia" },
 ];
-const staff = equipo.slice(2);
+const staffBase = equipo.slice(2);
+
+// Personas que se ven en la página pero no en buscadores: sus datos viven en
+// public/x/ (bloqueada en robots.txt), se piden recién en el navegador y no
+// quedan ni en el HTML pre-renderizado ni en el JS. No escribirlas acá.
+const RESERVADOS = "/x/1.json";
+const VAN_DESPUES_DE = "Karina Cohen";
 
 export default function Equipo() {
+  const [reservados, setReservados] = useState<Persona[]>([]);
+  useEffect(() => {
+    let vigente = true;
+    fetch(RESERVADOS)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((lista: Persona[]) => vigente && setReservados(lista))
+      .catch(() => {}); // si falla, la página se ve igual, sin ellos
+    return () => {
+      vigente = false;
+    };
+  }, []);
+
+  const corte = staffBase.findIndex((p) => p.nombre === VAN_DESPUES_DE) + 1 || staffBase.length;
+  const staff = [...staffBase.slice(0, corte), ...reservados, ...staffBase.slice(corte)];
+
   return (
     <section className="px-7 py-14 md:px-12">
       <div className="mx-auto max-w-3xl">
